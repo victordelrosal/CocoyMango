@@ -1,0 +1,10 @@
+{
+  "_comment": "Publishing cadence for Coco y Mango. bin/cadence.py reads this; the SessionStart hook nudges Victor in whatever terminal he is in when a story comes due. Stories are written from Claude Code on Victor's Mac (the only place image generation works), so the due date is a nudge, not a deadline: Friday, Saturday or the next time he connects is all fine.",
+  "last_published": "2026-08-22",
+  "last_story": 38,
+  "interval_days": 14,
+  "switch_to": {
+    "on_or_after": "2026-11-22",
+    "interval_days": 21
+  }
+}
