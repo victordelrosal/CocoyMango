@@ -232,7 +232,7 @@
     // ═══════════════════════════════════════════════════════════
     //  DATA
     // ═══════════════════════════════════════════════════════════
-    const STORIES = Array.from({ length: 38 }, (_, i) => ({
+    const STORIES = Array.from({ length: 39 }, (_, i) => ({
       id: i,
       num: String(i + 1).padStart(2, '0'),
       jsonFile: `historias/historia${String(i + 1).padStart(2, '0')}.json`,
@@ -836,7 +836,10 @@
     // ═══════════════════════════════════════════════════════════
     const App = () => {
       const [tab, setTab] = useState('historias');
-      const [story, setStory] = useState(-1);
+      const [story, setStory] = useState(() => {
+        const n = Number(new URLSearchParams(window.location.search).get('historia'));
+        return Number.isInteger(n) && n > 0 && n <= STORIES.length ? n - 1 : -1;
+      });
       const [titles, setTitles] = useState({});
       const [content, setContent] = useState(null);
       const [title, setTitle] = useState('');
